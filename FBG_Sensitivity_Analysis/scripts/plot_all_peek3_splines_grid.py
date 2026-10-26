@@ -193,7 +193,7 @@ ax_sum.axis('off')
 ax_sum.text(0.05, 0.5, 
             f"PEEK-3 (200 µm) SUMMARY:\n\n"
             f"• Coating: Thin PEEK (200 µm, 1 sensor)\n"
-            f"• Cryo Sens: S = 3.12 ± 0.02 pm/K\n"
+            f"• Cryo Sens: S = 3.09 ± 0.03 pm/K\n"
             f"• Total Plateaus: {n_total}\n"
             f"• Good (Green): {n_pass} ({n_pass/n_total*100:.1f}%)\n"
             f"• Drifting (Red): {n_fail} ({n_fail/n_total*100:.1f}%)\n\n"

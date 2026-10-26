@@ -9,19 +9,24 @@ d = d.sort_values(by="fbg_rms_good_mean", ascending=True)
 
 rows = []
 for _, r in d.iterrows():
-    good = "--" if pd.isna(r.fbg_rms_good_mean) else f"{r.fbg_rms_good_mean:.1f} $\\pm$ {r.fbg_rms_good_std:.1f}"
-    if r.fiber == 'POLY-2' and r.sensor == 0:
-        sensor_lbl = f"S{r.sensor}$^*$"
+    good_mean = "--" if pd.isna(r.fbg_rms_good_mean) else f"{r.fbg_rms_good_mean:.1f} $\\pm$ {r.fbg_rms_good_std:.1f}"
+    good_med = "--" if pd.isna(r.fbg_rms_good_median) else f"{r.fbg_rms_good_median:.1f}"
+    if r.fiber == 'PEEK-4' and r.sensor == 1:
+        sensor_lbl = f"S{r.sensor}$^\\S$"
     elif r.fiber == 'FBGS-2' and r.sensor in (0, 2):
         sensor_lbl = f"S{r.sensor}$^\\ddagger$"
-    elif r.fiber == 'PEEK-4' and r.sensor == 1:
-        sensor_lbl = f"S{r.sensor}$^\\S$"
-    elif r.fiber == 'DW-3' and r.sensor == 4:
-        sensor_lbl = f"S{r.sensor}$^\\parallel$"
+    elif r.fiber == 'POLY-2' and r.sensor == 1:
+        sensor_lbl = f"S{r.sensor}$^\\dagger$"
     else:
         sensor_lbl = f"S{r.sensor}"
-    rows.append(f"{r.fiber} & {sensor_lbl} & {int(r.n_good)}/{int(r.n_plateaus)} & {r.rtd_spline_rms_median:.2f} & "
-                f"{good} & {r.fbg_rms_all_median:.1f} & {r.pearson_r:.2f} \\\\")
+    
+    if (r.fiber == 'DW-3' and r.sensor == 4) or (r.fiber == 'POLY-2' and r.sensor == 0):
+        good_all = f"{int(r.n_good)}/{int(r.n_plateaus)}$^*$"
+    else:
+        good_all = f"{int(r.n_good)}/{int(r.n_plateaus)}"
+
+    rows.append(f"{r.fiber} & {sensor_lbl} & {good_all} & {r.rtd_spline_rms_median:.2f} & "
+                f"{good_mean} & {good_med} & {r.fbg_rms_all_median:.1f} & {r.pearson_r:.2f} \\\\")
 table = "\n".join(rows)
 
 def fig(title, path, note=""):
@@ -161,21 +166,21 @@ POLY-2 / DW-3 / FBGS-2: median $1.7$--$2.4$ mK, 14--32\% good (by sensor). The R
 
 \begin{frame}{Summary table: ranked by FBG resolution (lag = 0 s, no cuts)}
 \centering
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{2.0pt}
 \scriptsize
-\begin{tabular}{llcccccc}
+\begin{tabular}{llccccccc}
 \toprule
-Fiber & Sensor & Good/All & median $\sigma_\mathrm{spl}$ [mK] & $\langle\mathrm{RMS}(T_\mathrm{FBG}-T_\mathrm{RTD})\rangle_\mathrm{good}$ [mK] & median $\mathrm{RMS}_\mathrm{all}$ [mK] & $r$ \\
+Fiber & Sensor & Good/All & median $\sigma_\mathrm{spl}$ [mK] & $\langle\mathrm{RMS}\rangle_\mathrm{good}$ [mK] & med$_\mathrm{good}$ [mK] & median $\mathrm{RMS}_\mathrm{all}$ [mK] & $r$ \\
 \midrule
 """ + table + r"""
 \bottomrule
 \end{tabular}\par
-\vspace{1.0mm}
+\vspace{0.3mm}
 {\tiny
-$^*$POLY-2 S0: Run 1 excluded due to hardware acquisition failure in channel S0; evaluated on Runs 2 \& 3.\par
-$^\ddagger$FBGS-2: Good-plateau averages driven by hardware events (S0: P1\_R2 and P8\_R3; S2: P8\_R3). Median RMS across all plateaus is 5.7--7.2 mK.\par
-$^\S$PEEK-4 S1: Good plateaus: Run 1 16–19 mK, Run 2 1.3 and 19.3 mK, Run 3 3.3–6.4 mK (sensor-specific calibration / optical alignment discrepancy under study).\par
-$^\parallel$DW-3 S4: Evaluated on 14 plateaus (Run 1 analyzed with only 3 FBGs; S4 acquired on Runs 2 \& 3).\par
+$^*$DW-3 S4 \& POLY-2 S0 ($2/14$): $n = 2$ good plateaus; ranking is sensitive to limited sample size. (POLY-2 S0 Run 1 excluded due to hardware failure; DW-3 Run 1 analyzed with 3 FBGs).\par
+$^\dagger$POLY-2 S1: Good-plateau average driven by P9\_R1 ($22.9$ mK); quiescent plateau median is $3.9$ mK.\par
+$^\ddagger$FBGS-2: Good-plateau averages driven by hardware events (S0: P1\_R2 $53.4$ mK and P8\_R3 $40.9$ mK, med$_\mathrm{good} = 5.7$ mK; S2: P8\_R3 $77.1$ mK, med$_\mathrm{good} = 6.4$ mK).\par
+$^\S$PEEK-4 S1: Good plateaus show run-to-run dispersion: Run 1 16–19 mK, Run 2 1.3 and 19.3 mK, Run 3 3.3–6.4 mK (sensor-specific calibration / optical alignment discrepancy under study).\par
 }
 \end{frame}
 
