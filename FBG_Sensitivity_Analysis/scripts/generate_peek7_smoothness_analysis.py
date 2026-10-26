@@ -101,8 +101,8 @@ rows, curves = [], []
 for run in CONFIG:
     print(f"\n--- Loading {run['run_id']} ---", flush=True)
     with uproot.open(run['file']) as f:
-        peak = f['peak'].arrays(library='np')
-        temp = f['temp'].arrays(library='np')
+        peak = f['peak'].arrays(['t', 'wav'], library='np')
+        temp = f['temp'].arrays(['t', 'temp'], library='np')
 
     t_peak_raw = np.asarray(peak['t'][:, 0], dtype=float)
     t_fbg = t_peak_raw + run['shift']
@@ -123,7 +123,7 @@ for run in CONFIG:
         wg = w_mean[good]
         dt_samp = np.median(np.diff(tg[:1000])) if len(tg) > 1000 else 0.004
         n_win = max(1, int(round(1.0 / dt_samp)))
-        fbg_mK = (wg - np.mean(wg)) * 1000.0 / run['sens'][s]
+        fbg_mK = (wg - np.mean(wg)) * 1000.0 / (run['sens'][s] / 1000.0)
         fbg.append((tg, fbg_mK, n_win))
 
     plats = []
