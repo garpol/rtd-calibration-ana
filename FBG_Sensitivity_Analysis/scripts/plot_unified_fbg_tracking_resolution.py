@@ -99,7 +99,7 @@ ax.grid(True, axis='y', ls=':', alpha=0.6)
 ax.legend(loc='upper left', framealpha=0.92, fontsize=8.2)
 
 fig.text(0.04, 0.015,
-         r'* POLY-2 S0: R1 excluded (hardware failure). | ‡ FBGS-2: Averages driven by jumps. | § PEEK-4 S1: good plateaus: Run 1 16–19 mK, Run 2 1.3 & 19.3 mK, Run 3 3.3–6.4 mK (calibration/alignment under study). | $^\parallel$ DW-3 S4: 14 plateaus (R1 not measured).',
+         r'* POLY-2 S0: R1 excluded (hardware failure). | ‡ FBGS-2: Averages driven by jumps. | § PEEK-4 S1: good plateaus: Run 1 16–19 mK, Run 2 1.3 & 19.3 mK, Run 3 3.3–6.4 mK (calibration/alignment under study). | $^\parallel$ DW-3 S4: 14 plateaus (R1 analyzed with 3 FBGs).',
          fontsize=7.3, fontstyle='italic', color='#495057')
 
 fig.tight_layout(rect=[0, 0.045, 1, 0.95])

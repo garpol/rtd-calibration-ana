@@ -202,8 +202,6 @@ ax_sum.text(0.05, 0.5,
             f"• Comparison with thick PEEK (450 µm):\n"
             f"  PEEK-1: 4.14 ± 1.96 mK\n"
             f"  PEEK-4: 3.45 ± 1.13 mK\n"
-            f"  PEEK-3 noise floor is ~2x higher\n"
-            f"  with thin coating (200 µm)\n\n"
             f"Stability Criteria:\n"
             f"1. RTD Spline RMS ≤ 1.5 mK\n"
             f"2. Peak-to-Peak ΔT < 150 mK",

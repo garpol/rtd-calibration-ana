@@ -18,7 +18,7 @@
   \item \textbf{Plateaus}: manual windows defined in each campaign, evaluated over steady-state intervals:
     \begin{itemize}
       \item PEEK-4, PEEK-1, PEEK-3, POLY-2, DW-3: initial settling trimmed (30--120~s depending on duration), resulting in standardized evaluation windows per run (e.g., 8--9~min in PEEK-4; 7.0 / 6.0 / 1.5~min in PEEK-3 R1/R2/R3; 3.5--5~min in DW-3).
-      \item PEEK-7 and FBGS-2: evaluated over full notebook manual windows (no settling trim applied, e.g., 14 / 3 / 9~min in PEEK-7).
+      \item PEEK-7 and FBGS-2: no settling trim (trim = 0~s; full manual windows, e.g., 14 / 3 / 9~min in PEEK-7).
       \item For short windows ($< 2.5$~min, e.g., PEEK-3 R3 at 1.5~min), the spline uses 1 internal knot, capturing overall linear drift.
     \end{itemize}
   \item \textbf{Reference}: capsule RTD of each campaign.
@@ -42,7 +42,7 @@
 \includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{../figures/unified_rtd_plateau_quality.pdf}\par
 \vspace{1mm}
 {\scriptsize PEEK campaigns: median $\sigma_\mathrm{spl}\approx1.2$--$1.6$ mK, 45--61\% good plateaus.
-POLY-2 / DW-3 / FBGS-2: median $1.7$--$2.4$ mK, 17--32\% good. The RTD itself is less stable in those campaigns, independently of the fiber.\par}
+POLY-2 / DW-3 / FBGS-2: median $1.7$--$2.4$ mK, 14--32\% good (by sensor). The RTD itself is less stable in those campaigns, independently of the fiber.\par}
 \end{frame}
 
 \begin{frame}{Summary table: ranked by FBG resolution (lag = 0 s, no cuts)}
@@ -77,7 +77,7 @@ PEEK-7 & S1 & 9/20 & 1.64 & 38.3 $\pm$ 6.3 & 40.7 & 0.63 \\
 $^*$POLY-2 S0: Run 1 excluded due to hardware acquisition failure in channel S0; evaluated on Runs 2 \& 3.\par
 $^\ddagger$FBGS-2: Good-plateau averages driven by hardware events (S0: P1\_R2 and P8\_R3; S2: P8\_R3). Median RMS across all plateaus is 5.7--7.2 mK.\par
 $^\S$PEEK-4 S1: Good plateaus: Run 1 16–19 mK, Run 2 1.3 and 19.3 mK, Run 3 3.3–6.4 mK (sensor-specific calibration / optical alignment discrepancy under study).\par
-$^\parallel$DW-3 S4: Evaluated on 14 plateaus (Run 1 had only 3 FBGs in range; S4 was acquired on Runs 2 \& 3).\par
+$^\parallel$DW-3 S4: Evaluated on 14 plateaus (Run 1 analyzed with only 3 FBGs; S4 acquired on Runs 2 \& 3).\par
 }
 \end{frame}
 
@@ -161,7 +161,7 @@ $^\parallel$DW-3 S4: Evaluated on 14 plateaus (Run 1 had only 3 FBGs in range; S
 \includegraphics[width=\textwidth,height=0.54\textheight,keepaspectratio]{../figures/peek7_smoothness_no_cuts.pdf}
 
 \vspace{1.0mm}
-{\scriptsize Reference RTD-6 (Capsule). Thermal lag = 0.0 s. Quiescent plateau tracking resolution is 35.5--38.3 mK across sensors ($r = 0.63\text{--}0.74$), reflecting physical tracking with higher thermal amplitude than 200 \textmu m fibers.\par}
+{\scriptsize Reference RTD-6 (Capsule). Thermal lag = 0.0 s. Tracking RMS of good plateaus: S1 38.3 $\pm$ 6.3, S2 38.2 $\pm$ 5.8, S3 35.5 $\pm$ 6.7 mK ($r$ with RTD smoothness 0.63--0.74). RMS is nearly independent of plateau PTP ($r = 0.01\text{--}0.33$).\par}
 \end{frame}
 
 \begin{frame}{PEEK-7 (450 \textmu m) -- plateaus (Sensor 1)}
@@ -260,15 +260,15 @@ $^\parallel$DW-3 S4: Evaluated on 14 plateaus (Run 1 had only 3 FBGs in range; S
       \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
       \item RTD spline residual floor $\sigma_\mathrm{spl} \approx 1.2$--$1.6$ mK (PEEK runs), $1.7$--$2.4$ mK (others).
       \item Observed tracking RMS ($3.3$--$4.9$ mK) includes this reference floor; intrinsic FBG noise is strictly bounded by these values.
-      \item Yield of quiescent plateaus (campaign level): PEEK-3 (61\%, 11/18), PEEK-4 (55\%, 11/20), PEEK-1 (53\%, 9/17), PEEK-7 (45\%, 9/20), DW-3 / POLY-2 / FBGS-2 (17--32\%).
+      \item Yield of quiescent plateaus: PEEK-3 (61\%, 11/18), PEEK-4 (55\%, 11/20), PEEK-1 (53\%, 9/17), PEEK-7 (45\%, 9/20), DW-3 / POLY-2 / FBGS-2 (14--32\% by sensor).
     \end{itemize}
 
   \item \textbf{Coating and channel observations}:
     \begin{itemize}
       \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-      \item PEEK-4 S0 and PEEK-1 (450 \textmu m) reach $3.5$--$4.1$ mK, versus $8.1$ mK for PEEK-3 (200 \textmu m). Other 450 \textmu m sensors (PEEK-4 S1: $12.5$ mK; PEEK-7: $35.5$--$38.3$ mK) exhibit higher variance or channel dispersion, so coating thickness alone does not explain the spread.
+      \item PEEK-4 S0 and PEEK-1 (450 \textmu m) reach $3.5$--$4.1$ mK, versus $8.1$ mK for PEEK-3 (200 \textmu m). Other 450 \textmu m sensors (PEEK-4 S1: $12.5$ mK) exhibit higher variance, so coating thickness alone does not explain the spread. PEEK-7: $35.5$--$38.3$ mK, above the 20 mK target.
       \item DW-3 and POLY-2 exhibit individual sensors reaching $\sim 3.5$ mK, with notable channel-to-channel dispersion.
-      \item Discrepancies under investigation: PEEK-4 S1 run-to-run dispersion (good plateaus: Run 1 16–19 mK, Run 2 1.3 and 19.3 mK, Run 3 3.3–6.4 mK; sensor-specific calibration / optical alignment discrepancy under study) and PEEK-7 higher thermal amplitude (35.5--38.3 mK; coating/thermal coupling under study).
+      \item Discrepancies under investigation: PEEK-4 S1 run-to-run dispersion (good plateaus: Run 1 16–19 mK, Run 2 1.3 and 19.3 mK, Run 3 3.3–6.4 mK; sensor-specific calibration / optical alignment discrepancy under study).
     \end{itemize}
 \end{itemize}
 \end{frame}
