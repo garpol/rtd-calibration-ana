@@ -44,11 +44,11 @@
   - PEEK-4: 20 plateaus (7 en R1, 5 en R2, 8 en R3) × 2 sensores = 40 filas.
   - **TOTAL**: 142 plateaus de criostato, 352 evaluaciones de sensor.
 
-6. SENSORES DUPLICADOS Y ANOMALÍAS
-- Si dos o más sensores dan valores idénticos de seguimiento (p. ej. PEEK-7 S1–S3 dominados por rampa de temperatura), mostrarlos como UNA fila y UN punto, con nota explícita.
-- Para anomalías no demostradas, usar exclusivamente la frase estándar definida:
+6. SENSORES INDIVIDUALES Y ANOMALÍAS
+- Todos los 17 sensores FBG se evalúan y muestran individualmente por separado en tablas resumen y gráficos globales (incluidos PEEK-7 S1, S2 y S3 con sus respuestas físicas individuales de 35.5 a 38.3 mK).
+- Para anomalías o discrepancias bajo estudio, usar exclusivamente las frases estándar definidas:
   - PEEK-4 S1: "sensor-specific calibration / optical alignment discrepancy under study"
-  - PEEK-7: "timing / clock synchronization discrepancy under study"
+  - PEEK-7: "higher thermal amplitude / coating-thermal coupling under study"
   - PEEK-1 (R2 y R3): "premature runs with bath instability and poorly defined plateaus"
   - POLY-2 (S0 en R1): "excluded due to optical channel disconnect / hardware failure"
 

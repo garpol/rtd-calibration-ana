@@ -271,7 +271,7 @@ for s in range(N_SENSORS):
 plt.rcParams.update({"font.size": 10.0, "axes.titlesize": 11.0, "axes.labelsize": 10.5,
                      "xtick.labelsize": 9.5, "ytick.labelsize": 9.5})
 markers = {CONFIG[0]['run_id']: 'o', CONFIG[1]['run_id']: 's', CONFIG[2]['run_id']: '^'}
-fig, axes = plt.subplots(2, 2, figsize=(15, 11), dpi=300)
+fig, axes = plt.subplots(1, 4, figsize=(22, 5.6), dpi=300)
 axes = axes.flatten()
 xmax = max(df.rms_spl.max() * 1.15, 2.5)
 for s in range(N_SENSORS):
@@ -304,8 +304,8 @@ legend = [
      for rid, mk in markers.items()]
 st = plt.suptitle("DW-3 Fiber (ORMOCER-T 200 µm): Tracking RMS vs. RTD Smoothness per Sensor (no cuts)",
                   fontsize=13.5, fontweight='bold', y=0.985)
-plt.tight_layout(rect=[0, 0.14, 1, 0.95])
-leg_obj = fig.legend(handles=legend, loc='lower center', ncol=4, framealpha=0.95, fontsize=9.0, bbox_to_anchor=(0.5, 0.01))
+plt.tight_layout(rect=[0, 0.16, 1, 0.95])
+leg_obj = fig.legend(handles=legend, loc='lower center', ncol=4, framealpha=0.95, fontsize=9.0, bbox_to_anchor=(0.5, 0.02))
 out = os.path.join(OUTPUT_DIR, "dw3_smoothness_no_cuts")
 plt.savefig(out + ".png", bbox_inches='tight', pad_inches=0.2, bbox_extra_artists=[leg_obj, st]); plt.savefig(out + ".pdf", bbox_inches='tight', pad_inches=0.2, bbox_extra_artists=[leg_obj, st])
 plt.savefig(os.path.join(BRAIN_DIR, "dw3_smoothness_no_cuts.png"), bbox_inches='tight')

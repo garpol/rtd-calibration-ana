@@ -268,8 +268,8 @@ legend = [
      for rid, mk in markers.items()]
 st = plt.suptitle("PEEK-7 Fiber (450 µm): Tracking RMS vs. RTD Smoothness per Sensor (no cuts, lag = 0 s)",
                   fontsize=13.5, fontweight='bold', y=0.985)
-fig.tight_layout(rect=[0, 0.15, 1, 0.95])
-leg_obj = fig.legend(handles=legend, loc='lower center', ncol=4, framealpha=0.95, fontsize=9.0, bbox_to_anchor=(0.5, 0.01))
+fig.tight_layout(rect=[0, 0.18, 1, 0.95])
+leg_obj = fig.legend(handles=legend, loc='lower center', ncol=4, framealpha=0.95, fontsize=9.0, bbox_to_anchor=(0.5, 0.025))
 out = os.path.join(OUTPUT_DIR, "peek7_smoothness_no_cuts")
 plt.savefig(out + ".png", bbox_inches='tight', pad_inches=0.2, bbox_extra_artists=[leg_obj, st]); plt.savefig(out + ".pdf", bbox_inches='tight', pad_inches=0.2, bbox_extra_artists=[leg_obj, st])
 plt.savefig(os.path.join(BRAIN_DIR, "peek7_smoothness_no_cuts.png"), bbox_inches='tight')

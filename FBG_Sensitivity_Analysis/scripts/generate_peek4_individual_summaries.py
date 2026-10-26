@@ -49,9 +49,9 @@ for s in (0, 1):
            Line2D([0], [0], color='#023047', ls=':', lw=2, label=f'{SMOOTH_THR} mK'),
            Line2D([0], [0], color='#6c757d', ls='--', lw=1.3, label='5 mK target')] + \
           [Line2D([0], [0], marker=mk[r], color='w', markerfacecolor='#555', markersize=8, label=r) for r in runs]
-    fig.legend(handles=leg, loc='lower center', ncol=4, fontsize=8.2, bbox_to_anchor=(0.5, 0.01))
-    fig.tight_layout(rect=[0, 0.16, 1, 0.96])
+    leg_obj = fig.legend(handles=leg, loc='lower center', ncol=4, fontsize=8.0, bbox_to_anchor=(0.5, 0.025))
+    fig.tight_layout(rect=[0, 0.19, 1, 0.96])
     for ext in ('png', 'pdf'):
-        fig.savefig(os.path.join(FIG, f"unified_peek4_sensor{s}_summary.{ext}"), bbox_inches='tight', pad_inches=0.15)
+        fig.savefig(os.path.join(FIG, f"unified_peek4_sensor{s}_summary.{ext}"), bbox_inches='tight', pad_inches=0.25, bbox_extra_artists=[leg_obj])
     plt.close(fig)
     print(f"Saved figures/unified_peek4_sensor{s}_summary")

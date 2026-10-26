@@ -7,11 +7,12 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 FIG = '/afs/cern.ch/user/v/vgarciap/rtd-calibration-ana/FBG_Sensitivity_Analysis/figures'
+BRAIN = '/afs/cern.ch/user/v/vgarciap/.gemini/antigravity-ide/brain/81cafc34-7bab-4d53-9c9d-8bd02d211614'
 SMOOTH_THR, PTP_THR = 1.5, 150.0
 GREEN, RED = '#2b9348', '#d90429'
 
 df_comp = pd.read_csv(os.path.join(FIG, 'unified_fiber_comparison.csv'))
-df_comp = df_comp.sort_values(by='fbg_rms_good_mean', ascending=True)
+df_plot = df_comp.sort_values(by='fbg_rms_good_mean', ascending=True).reset_index(drop=True)
 
 def load_all_points():
     fibers = ['PEEK-4', 'PEEK-1', 'PEEK-3', 'PEEK-7', 'POLY-2', 'DW-3', 'FBGS-2']
@@ -35,19 +36,7 @@ def load_all_points():
 
 data = load_all_points()
 
-# Filter df_comp: take PEEK-7 once to represent S1-S3 (identical data)
-plot_rows = []
-peek7_added = False
-for _, r in df_comp.iterrows():
-    if r['fiber'] == 'PEEK-7':
-        if not peek7_added:
-            plot_rows.append(r)
-            peek7_added = True
-    else:
-        plot_rows.append(r)
-df_plot = pd.DataFrame(plot_rows)
-
-fig, ax = plt.subplots(figsize=(12.5, 6.2), dpi=250)
+fig, ax = plt.subplots(figsize=(14.2, 6.8), dpi=250)
 rng = np.random.default_rng(42)
 
 x_labels = []
@@ -76,22 +65,20 @@ for idx, (_, row) in enumerate(df_plot.iterrows()):
         yerr_low = min(s_val, m - 1.05) if m > 1.05 else 0.1
         ax.errorbar(idx, m, yerr=[[yerr_low], [s_val]], fmt='o', color='#023047',
                     ecolor='#023047', elinewidth=2.2, capsize=4, capthick=1.8, markersize=5.5, zorder=5)
-        txt = f'{len(good_vals)}/{len(vals)}' + chr(10) + f'{m:.1f} mK'
-        ax.text(idx, 1.01, txt,
-                ha='center', va='bottom', fontsize=8, fontweight='bold', transform=ax.get_xaxis_transform())
+        txt = f'{len(good_vals)}/{len(vals)}\n{m:.1f} mK'
+        ax.text(idx, 1.015, txt,
+                ha='center', va='bottom', fontsize=7.8, fontweight='bold', transform=ax.get_xaxis_transform())
 
-    if f == 'PEEK-7':
-        sensor_str = f'{f}' + chr(10) + 'S1–S3†'
-    elif f == 'POLY-2' and s == 0:
-        sensor_str = f'{f}' + chr(10) + f'S{s}*'
+    if f == 'POLY-2' and s == 0:
+        sensor_str = f'{f}\nS{s}*'
     elif f == 'FBGS-2' and s in (0, 2):
-        sensor_str = f'{f}' + chr(10) + f'S{s}‡'
+        sensor_str = f'{f}\nS{s}‡'
     elif f == 'PEEK-4' and s == 1:
-        sensor_str = f'{f}' + chr(10) + f'S{s}§'
+        sensor_str = f'{f}\nS{s}§'
     elif f == 'DW-3' and s == 4:
-        sensor_str = f'{f}' + chr(10) + r'S{s}$^\parallel$'
+        sensor_str = f'{f}\nS{s}$^\\parallel$'
     else:
-        sensor_str = f'{f}' + chr(10) + f'S{s}'
+        sensor_str = f'{f}\nS{s}'
     x_labels.append(sensor_str)
 
 ax.axhline(5.0, color='#2a9d8f', ls='--', lw=1.8, label=r'5 mK reference benchmark', zorder=2)
@@ -102,15 +89,22 @@ ax.set_ylim(1.0, 150.0)
 ax.set_xticks(range(len(df_plot)))
 ax.set_xticklabels(x_labels, fontsize=8.5)
 ax.set_ylabel(r'Tracking $\mathrm{RMS}(T_\mathrm{FBG} - T_\mathrm{RTD})$ per plateau (mK)', fontweight='bold', fontsize=10.5)
-ax.set_title('FBG Tracking Resolution across All Fibers and Sensors vs 20 mK Gradient Target' + chr(10) + 'Solid navy points: ' + r'$\langle\mathrm{RMS}\rangle_\mathrm{good} \pm 1\sigma$' + ' | Green circles: quiescent plateaus | Red crosses: turbulent plateaus', fontweight='bold', fontsize=10.5, pad=38)
+
+title_text = (
+    "FBG Tracking Resolution across All 17 Sensors vs 20 mK Gradient Target\n"
+    r"Solid navy points: $\langle\mathrm{RMS}\rangle_\mathrm{good} \pm 1\sigma$ | Green circles: quiescent plateaus | Red crosses: drifting plateaus"
+)
+ax.set_title(title_text, fontweight='bold', fontsize=10.5, pad=36)
 ax.grid(True, axis='y', ls=':', alpha=0.6)
 ax.legend(loc='upper left', framealpha=0.92, fontsize=8.2)
 
-fig.text(0.03, -0.02, r'* POLY-2 S0: R1 excluded (hardware failure). | † PEEK-7: S1–S3 identical data (17.5 mK; residual dominated by RTD variation, RMS ≈ PTP/√12; under study). | ‡ FBGS-2: Averages driven by jumps. | § PEEK-4 S1: good plateaus: Run 1 16–19 mK, Run 2 1.3 & 19.3 mK, Run 3 3.3–6.4 mK (calibration/alignment under study). | $^\parallel$ DW-3 S4: 14 plateaus (R1 not measured).',
+fig.text(0.04, 0.015,
+         r'* POLY-2 S0: R1 excluded (hardware failure). | ‡ FBGS-2: Averages driven by jumps. | § PEEK-4 S1: good plateaus: Run 1 16–19 mK, Run 2 1.3 & 19.3 mK, Run 3 3.3–6.4 mK (calibration/alignment under study). | $^\parallel$ DW-3 S4: 14 plateaus (R1 not measured).',
          fontsize=7.3, fontstyle='italic', color='#495057')
 
-fig.tight_layout()
-fig.savefig(os.path.join(FIG, 'unified_fbg_tracking_resolution.png'), bbox_inches='tight')
-fig.savefig(os.path.join(FIG, 'unified_fbg_tracking_resolution.pdf'), bbox_inches='tight')
+fig.tight_layout(rect=[0, 0.045, 1, 0.95])
+for outdir in (FIG, BRAIN):
+    fig.savefig(os.path.join(outdir, 'unified_fbg_tracking_resolution.png'), bbox_inches='tight', pad_inches=0.25)
+    fig.savefig(os.path.join(outdir, 'unified_fbg_tracking_resolution.pdf'), bbox_inches='tight', pad_inches=0.25)
 plt.close(fig)
-print('SUCCESS! Generated unified_fbg_tracking_resolution.pdf')
+print('SUCCESS! Generated unified_fbg_tracking_resolution.pdf with all 17 sensors!')
