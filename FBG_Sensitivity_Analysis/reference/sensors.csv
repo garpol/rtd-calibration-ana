@@ -1,0 +1,18 @@
+fiber,sensor,sensor_id_in_notebook,wavelength_nm,in_range_at_76K,runs_valid,runs_excluded,exclusion_reason,source
+DW-3,S1,Sensor 1,1543.07,yes,"R1, R2, R3",,,notebook
+DW-3,S2,Sensor 2,1548.78,yes,"R1, R2, R3",,,notebook
+DW-3,S3,Sensor 3,1554.65,yes,"R1, R2, R3",,,notebook
+DW-3,S4,Sensor 4,1560.47,yes,"R2, R3",R1,not acquired in Run 1 (only 3 FBGs acquired),notebook
+PEEK-3,S0,Sensor 1,1538.98,yes,"R1, R2, R3",,,notebook
+FBGS-2,S0,Sensor 0,1537.55,yes,"R1, R2, R3",,,notebook
+FBGS-2,S1,Sensor 1,1542.54,yes,"R1, R2, R3",,,notebook
+FBGS-2,S2,Sensor 2,1547.57,yes,"R1, R2, R3",,,notebook
+FBGS-2,S3,Sensor 3,1552.55,yes,"R1, R2, R3",,,notebook
+PEEK-7,S1,Sensor 1,1557.69,yes,"R1, R2, R3",,,notebook
+PEEK-7,S2,Sensor 2,1561.04,yes,"R1, R2, R3",,,notebook
+PEEK-7,S3,Sensor 3,1563.88,yes,"R1, R2, R3",,,notebook
+PEEK-1,S0,Sensor 1,1554.08,yes,"R1, R2, R3",,,notebook
+POLY-2,S0,Sensor 0,1544.0,yes,"R2, R3",R1,hardware acquisition failure in channel S0 during Run 1,notebook
+POLY-2,S1,Sensor 1,1563.5,yes,"R1, R2, R3",,,notebook
+PEEK-4,S0,Sensor 0 (FBG-1),1532.0,yes,"R1, R2, R3",,,notebook
+PEEK-4,S1,Sensor 1 (FBG-2),1535.0,yes,"R1, R2, R3",,,notebook

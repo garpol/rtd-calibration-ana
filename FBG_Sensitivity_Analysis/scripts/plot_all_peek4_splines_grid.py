@@ -101,7 +101,7 @@ for run in RUNS_CONFIG:
         mW = (t_peak >= t0 - 120.0) & (t_peak <= tf + 120.0)
         tW = t_peak[mW]
         fbg_sub = pd.Series(fbg_mK_all[mW]).rolling(n_win, center=True, min_periods=1).mean().values
-        fbg_at_rtd = np.interp(tT, tW - 17.5, fbg_sub)
+        fbg_at_rtd = np.interp(tT, tW - 0.0, fbg_sub)
         fbg_rel = fbg_at_rtd - np.mean(fbg_at_rtd)
         fbg_rms = np.sqrt(np.mean((fbg_rel - T_mK)**2))
 
@@ -175,19 +175,20 @@ axes[19].axis('off')
 
 # Summary text in 20th subplot
 axes[19].text(0.1, 0.5, 
-              f"PEEK-4 SUMMARY:\n\n"
-              f"• Total Plateaus: 19\n"
-              f"• Selected: 11 (57.9%)\n"
-              f"• Rejected: 8 (42.1%)\n\n"
-              f"Selected Plateaus:\n"
-              f"• Mean FBG RMS: 3.35 mK\n"
-              f"• All <= 5.2 mK\n\n"
-              f"Criterion:\n"
-              f"Spline RMS <= 1.5 mK",
+              "PEEK-4 (450 µm) SUMMARY:\n\n"
+              "• Total Plateaus: 19\n"
+              "• Selected: 11 (57.9%)\n"
+              "• Rejected: 8 (42.1%)\n\n"
+              "Selected Plateaus:\n"
+              "• Mean FBG RMS: 3.53 ± 1.24 mK\n"
+              "• 10 of 11 <= 5.2 mK (max 5.9 mK)\n\n"
+              "Selection Criteria:\n"
+              "1. Spline RMS <= 1.5 mK\n"
+              "2. Peak-to-Peak ΔT < 150 mK",
               fontsize=11, fontweight='bold', color='#023047', va='center')
 
-plt.suptitle("PEEK-4 (Runs 1, 2, 3): Complete Plateau Diagnostic Grid with Smoothing Spline\n"
-             "Green = Selected Quiescent Plateaus (Spline RMS <= 1.5 mK) | Red = Rejected Turbulent/Drifting Plateaus",
+plt.suptitle("PEEK-4 (450 µm, Runs 1, 2, 3): Complete Plateau Diagnostic Grid with Smoothing Spline\n"
+             "Green = Selected Quiescent Plateaus (Spline RMS <= 1.5 mK and PTP < 150 mK) | Red = Rejected Turbulent/Drifting Plateaus (Spline RMS > 1.5 mK or PTP >= 150 mK)",
              fontsize=14, fontweight='bold', y=0.995)
 
 plt.tight_layout(rect=[0, 0.01, 1, 0.97])

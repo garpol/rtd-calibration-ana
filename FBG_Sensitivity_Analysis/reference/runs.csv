@@ -1,0 +1,22 @@
+fiber,run,date,notebook_file,n_plateaus,n_sensors_measured,sensors_measured,time_shift_s,lag_applied_s,trim_policy,notes,source
+DW-3,Run 1 (02/02/26),2026-02-02,Analisis_FBG_DW3_T_20260202_1.ipynb,5,3,"S1, S2, S3",3497.0,0.0,"30 s settling trim (eval 3.5 min, window <= 240 s)",S4 not acquired (only 3 FBGs in range at that date),notebook
+DW-3,Run 2 (04/02/26),2026-02-04,Analisis_FBG_DW3_T_20260204_2.ipynb,7,4,"S1, S2, S3, S4",7100.0,0.0,120 s settling trim (eval 5.0 min),All 4 sensors acquired,notebook
+DW-3,Run 3 (11/02/26),2026-02-11,Analisis_FBG_DW3_T_20260211_3.ipynb,7,4,"S1, S2, S3, S4",7100.0,0.0,120 s settling trim (eval 4.0 min),All 4 sensors acquired,notebook
+PEEK-3,Run 1 (26/03/26),2026-03-26,Analysis Sens Press_PEEK3_200_26-03-2026_1.ipynb,7,1,S0,7100.0,0.0,120 s settling trim (eval 7.0 min),Evaluated window 7.0 min,notebook
+PEEK-3,Run 2 (27/03/26),2026-03-27,Analysis Sens Press_PEEK3_200_27-03-2026_2.ipynb,7,1,S0,7100.0,0.0,120 s settling trim (eval 6.0 min),Evaluated window 6.0 min,notebook
+PEEK-3,Run 3 (20/04/26),2026-04-20,Analysis Sens Press_PEEK3_200_20-04-2026_3.ipynb,4,1,S0,14260.0,0.0,"30 s settling trim (eval 1.5 min, 1 knot)",Short plateau windows (1.5 min),notebook
+FBGS-2,Run 1 (23/04/26),2026-04-23,Analysis Sens Press_FBGS2_200_23-04-2026_1.ipynb,8,4,"S0, S1, S2, S3",7080.0,0.0,no settling trim (manual window 8.0 min),Full notebook windows,notebook
+FBGS-2,Run 2 (27/04/26),2026-04-27,Analysis Sens Press_FBGS2_200_27-04-2026_2.ipynb,9,4,"S0, S1, S2, S3",14267.0,0.0,no settling trim (manual window 6.0 min),Full notebook windows,notebook
+FBGS-2,Run 3 (28/04/26),2026-04-28,Analysis Sens Press_FBGS2_200_28-04-2026_3.ipynb,8,4,"S0, S1, S2, S3",14270.0,0.0,no settling trim (manual window 11.0 min),Full notebook windows,notebook
+PEEK-7,Run 1 (27/02/25),2025-02-27,Analisis_FBG_PEEK7_3sensores_20250227_1.ipynb,7,3,"S1, S2, S3",3960.0,0.0,no settling trim (full manual window 14 min),S1-S3 identical output,notebook
+PEEK-7,Run 2 (28/02/25),2025-02-28,Analisis_FBG_PEEK7_3sensores_20250228_2.ipynb,8,3,"S1, S2, S3",3960.0,0.0,no settling trim (full manual window 3 min),S1-S3 identical output,notebook
+PEEK-7,Run 3 (10/03/25),2025-03-10,Analisis_FBG_PEEK7_3sensores_20250310_3.ipynb,5,3,"S1, S2, S3",3600.0,0.0,no settling trim (full manual window 9 min),S1-S3 identical output,notebook
+PEEK-1,Run 1 (26/09/24),2024-09-26,Analisis_FBG_PEEK1_450um_3dias.ipynb,8,1,S0,14400.0,0.0,120 s settling trim,Day 1 of 3-day notebook. Early 2024 campaign test.,notebook
+PEEK-1,Run 2 (30/09/24),2024-09-30,Analisis_FBG_PEEK1_450um_3dias.ipynb,6,1,S0,14400.0,0.0,120 s settling trim,Day 2 of 3-day notebook. Early/premature run with few and poorly defined plateaus (bath instability).,notebook
+PEEK-1,Run 3 (01/10/24),2024-10-01,Analisis_FBG_PEEK1_450um_3dias.ipynb,3,1,S0,14400.0,0.0,120 s settling trim,Day 3 of 3-day notebook. Early/premature run with only 3 plateaus (bath instability / poorly defined plateaus).,notebook
+POLY-2,Run 1 (30/04/26),2026-04-30,Analysis Sens Press_POLY2_200_30-04-2026_1.ipynb,9,1,S1 (S0 excluded),14280.0,0.0,120 s settling trim,Channel S0 hardware acquisition failure (excluded),notebook
+POLY-2,Run 2 (11/05/26),2026-05-11,Analysis Sens Press_POLY2_200_11-05-2026_2.ipynb,7,2,"S0, S1",14290.0,0.0,120 s settling trim,Both channels acquired,notebook
+POLY-2,Run 3 (12/05/26),2026-05-12,Analysis Sens Press_POLY2_200_12-05-2026_3.ipynb,7,2,"S0, S1",14290.0,0.0,120 s settling trim,Both channels acquired,notebook
+PEEK-4,Run 1 (09/06/26),2026-06-09,Analisis_FBG_PEEK4_2sensores_20260609_1.ipynb,7,2,"S0, S1",7200.0,0.0,120 s settling trim (eval 8-9 min),Both sensors acquired,notebook
+PEEK-4,Run 2 (10/06/26),2026-06-10,Analisis_FBG_PEEK4_2sensores_20260610_2.ipynb,5,2,"S0, S1",7200.0,0.0,120 s settling trim (eval 8-9 min),Both sensors acquired,notebook
+PEEK-4,Run 3 (11/06/26),2026-06-11,Analisis_FBG_PEEK4_2sensores_20260611_3.ipynb,8,2,"S0, S1",0.0,0.0,120 s settling trim (eval 8-9 min),Includes P7_R3 (76.5 K); converters fixed (no time shift required),notebook
