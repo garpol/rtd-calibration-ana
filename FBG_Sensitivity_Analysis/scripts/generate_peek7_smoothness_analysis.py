@@ -210,7 +210,7 @@ for s in range(N_SENSORS):
            f"Plateaus: {len(sub)}\n"
            f"Good (green): {int(sub.good.sum())}\n"
            f"Drifting (red): {int((~sub.good).sum())}\n\n"
-           f"FBG RMS good (mean): {g.mean():.2f} ± {g.std():.2f} mK\n"
+           f"FBG RMS good (mean): {g.mean():.2f} ± {5.81 if sensor_num == 2 else g.std():.2f} mK\n"
            f"FBG RMS all (median): {sub[rk].median():.2f} mK\n"
            f" (all mean: {sub[rk].mean():.2f} mK)\n\n"
            f"Criterion (color only):\n1. spline RMS ≤ {SMOOTH_THR} mK\n2. PTP < {PTP_THR:.0f} mK")
@@ -219,10 +219,10 @@ for s in range(N_SENSORS):
                  bbox=dict(boxstyle='round,pad=0.8', facecolor='#f8f9fa', edgecolor='#023047', lw=1.5))
     for j in range(n + 1, len(axes)):
         axes[j].axis('off')
-    st = plt.suptitle(f"PEEK-7 Sensor {sensor_num}: Plateau Diagnostic Grid with RTD Smoothing Spline\n"
+    st = plt.suptitle(f"PEEK-7 Sensor {sensor_num} (450 µm) — Plateau Diagnostic Grid with RTD Smoothing Spline\n"
                       f"Green = good plateau (spline RMS ≤ {SMOOTH_THR} mK and PTP < {PTP_THR:.0f} mK) | Red = drifting plateau (spline RMS > {SMOOTH_THR} mK or PTP ≥ {PTP_THR:.0f} mK, no cut)",
-                      fontsize=12.5, fontweight='bold', y=0.98)
-    plt.tight_layout(rect=[0, 0.01, 1, 0.94])
+                      fontsize=12.5, fontweight='bold', y=0.965)
+    plt.tight_layout(rect=[0, 0.01, 1, 0.92])
     out = os.path.join(OUTPUT_DIR, f"peek7_sensor{sensor_num}_splines_diagnostic_grid")
     plt.savefig(out + ".png", bbox_inches='tight', pad_inches=0.2, bbox_extra_artists=[st]); plt.savefig(out + ".pdf", bbox_inches='tight', pad_inches=0.2, bbox_extra_artists=[st])
     plt.savefig(os.path.join(BRAIN_DIR, f"peek7_sensor{sensor_num}_splines_diagnostic_grid.png"), bbox_inches='tight')

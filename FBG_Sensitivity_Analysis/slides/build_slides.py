@@ -28,14 +28,14 @@ def fig(title, path, note=""):
     if note:
         return (f"\\begin{{frame}}{{{title}}}\n"
                 f"\\centering\n"
-                f"\\includegraphics[width=\\textwidth,height=0.62\\textheight,keepaspectratio]{{{path}}}\n\n"
+                f"\\includegraphics[width=\\textwidth,height=0.54\\textheight,keepaspectratio]{{{path}}}\n\n"
                 f"\\vspace{{1.0mm}}\n"
                 f"{{\\scriptsize {note}\\par}}\n"
                 f"\\end{{frame}}\n")
     else:
         return (f"\\begin{{frame}}{{{title}}}\n"
                 f"\\centering\n"
-                f"\\includegraphics[width=\\textwidth,height=0.74\\textheight,keepaspectratio]{{{path}}}\n"
+                f"\\includegraphics[width=\\textwidth,height=0.64\\textheight,keepaspectratio]{{{path}}}\n"
                 f"\\end{{frame}}\n")
 
 # Order follows original repeatability report:
