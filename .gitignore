@@ -64,5 +64,6 @@ WORKSPACE_ORGANIZATION.md
 # Local virtualenvs and caches
 .venv-fbg/
 RTD_Calibration_VGP/outputs/
+RTD_Calibration_VGP/overleaf/
 outputs/
 
