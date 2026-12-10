@@ -16,6 +16,8 @@ Subcommands:
   python RTD_Calibration_VGP/scripts/generate_paper_figures.py --trees
   python RTD_Calibration_VGP/scripts/generate_paper_figures.py --all
 """
+from __future__ import annotations
+
 import argparse
 import os
 import sys
@@ -75,11 +77,13 @@ def apply_pub_style():
 
 def save_fig(fig, stem: str, dpi: int = 250):
     OVERLEAF_FIGS.mkdir(parents=True, exist_ok=True)
+    preview_dir = REPO_PKG / "docs" / "paper_figures_preview"
+    preview_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = OVERLEAF_FIGS / f"{stem}.pdf"
-    png_path = OVERLEAF_FIGS / f"{stem}.png"
+    png_path = preview_dir / f"{stem}.png"
     fig.savefig(pdf_path)
     fig.savefig(png_path, dpi=dpi)
-    print(f"  Saved: {pdf_path.name} & {png_path.name}")
+    print(f"  Saved: {pdf_path.name} (Overleaf) & {png_path.name} (preview)")
 
 
 def build_file_index() -> dict[str, Path]:
@@ -975,6 +979,126 @@ def generate_tree_schematics():
     plt.close(fig2)
 
 
+def generate_frame_and_ref58_figure(lf: pd.DataFrame, file_idx: dict[str, Path]):
+    """Generate two-panel vector figure for standard APA frame RTDs (FRAME_SET4-15) and central ref probes (Set 58)."""
+    plt = apply_pub_style()
+
+    # Panel (a): Standard APA frame RTDs (FRAME_SET4..15)
+    sigma_dir = REPO_PKG / "notebooks" / "outputs" / "offset_repeatability_FRAME_SET"
+    sigma_files = sorted(sigma_dir.glob("FRAME_SET*_global_sigmas.csv"))
+    crown_sigmas = []
+    for f in sigma_files:
+        df_s = pd.read_csv(f)
+        for _, r in df_s.iterrows():
+            sid = str(r.iloc[0]).replace(".0", "").strip()
+            if sid.startswith("10") and len(sid) == 4:
+                continue  # exclude central STS reference sensors 1001..1012
+            crown_sigmas.append(float(r.iloc[1]))
+    crown_sigmas = np.array(crown_sigmas, dtype=float)
+
+    # Panel (b): Set 58 (12 central bath reference probes cross-calibrated in LN2)
+    s58 = lf[
+        (lf["CalibSetNumber"] == "58")
+        & (lf["Type"] == "Cal")
+        & (~lf["Filename"].str.contains("_pre", na=False))
+        & (lf["Selection"].fillna("") != "BAD")
+    ]
+    run_windows = []
+    for _, r in s58.iterrows():
+        fpath = find_txt_file(r["Filename"], file_idx)
+        if fpath is None:
+            continue
+        df_r = load_raw_txt(fpath)
+        mapping = get_sensor_mapping(r)
+        t_end = df_r.index.max()
+        win = df_r.loc[df_r.index >= t_end - pd.Timedelta(minutes=20)].copy()
+        win = win.rename(columns={f"channel_{ch}": str(sid) for ch, sid in mapping.items()})
+        run_windows.append(win)
+
+    mapping_0 = get_sensor_mapping(s58.iloc[0])
+    crown_58 = [str(mapping_0[ch]) for ch in range(1, 13)]
+    ref_master = crown_58[0]  # 48176
+    probes_other = crown_58[1:]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.15), gridspec_kw={"width_ratios": [1.0, 1.15]})
+
+    # --- Panel (a): Histogram of FRAME_SET4..15 ---
+    bins = np.linspace(0.0, 6.5, 27)
+    ax1.hist(crown_sigmas, bins=bins, color="#3b6fb6", alpha=0.82, edgecolor="#1c2833", linewidth=0.75)
+    mu_f = float(np.mean(crown_sigmas))
+    med_f = float(np.median(crown_sigmas))
+    sd_f = float(np.std(crown_sigmas, ddof=1))
+    ax1.axvline(mu_f, color="#c0392b", linestyle="-", linewidth=1.35, label=f"Mean = {mu_f:.2f} mK")
+    ax1.axvline(med_f, color="#1e8449", linestyle="--", linewidth=1.35, label=f"Median = {med_f:.2f} mK")
+    ax1.set_xlim(0.0, 6.5)
+    ax1.set_xlabel("Run-to-run offset repeatability $\\sigma_{\\mathrm{rep}}$ [mK]")
+    ax1.set_ylabel("Number of frame sensors")
+    ax1.set_title("(a) Standard APA frame RTDs (FRAME_SET4–15)", pad=7)
+    ax1.grid(True, linestyle=":", alpha=0.45)
+    stats_box = (
+        f"$n = {len(crown_sigmas)}$ crown pairs\n"
+        f"$\\mu = {mu_f:.2f}$ mK, $\\sigma = {sd_f:.2f}$ mK\n"
+        f"95th pct. = {np.percentile(crown_sigmas, 95):.2f} mK"
+    )
+    ax1.text(
+        0.96, 0.62, stats_box, transform=ax1.transAxes,
+        ha="right", va="top", fontsize=8.4,
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#bdc3c7", alpha=0.94),
+    )
+    ax1.legend(loc="upper right", frameon=True, edgecolor="#bdc3c7")
+
+    # --- Panel (b): Set 58 run-by-run residuals relative to 48176 ---
+    run_colors = ["#1f77b4", "#2ca02c", "#ff7f0e", "#9467bd"]
+    run_markers = ["o", "s", "^", "D"]
+    x_pos = np.arange(len(probes_other))
+    sigmas_58 = []
+
+    for r_idx, win in enumerate(run_windows):
+        res_r = []
+        for sid in probes_other:
+            all_runs_off = [(w[sid] - w[ref_master]).mean() * 1000.0 for w in run_windows]
+            cur_off = (win[sid] - win[ref_master]).mean() * 1000.0
+            res_r.append(cur_off - float(np.mean(all_runs_off)))
+        jitter = (r_idx - 1.5) * 0.085
+        ax2.scatter(
+            x_pos + jitter, res_r,
+            color=run_colors[r_idx % len(run_colors)],
+            marker=run_markers[r_idx % len(run_markers)],
+            s=26, alpha=0.88, zorder=3,
+            label=f"Valid run {r_idx + 1}",
+        )
+
+    for idx_p, sid in enumerate(probes_other):
+        vals = [(w[sid] - w[ref_master]).mean() * 1000.0 for w in run_windows]
+        sd = float(np.std(vals, ddof=1))
+        sigmas_58.append(sd)
+        ax2.errorbar(
+            idx_p, 0.0, yerr=sd,
+            fmt="none", ecolor="#2c3e50", elinewidth=1.25, capsize=3.5, capthick=1.1, zorder=2,
+        )
+
+    ax2.errorbar([], [], yerr=[], fmt="none", ecolor="#2c3e50", elinewidth=1.25, capsize=3.5, label="$\\pm 1\\sigma_{\\mathrm{rep}}$")
+    ax2.axhline(0.0, color="#7f8c8d", linestyle="--", linewidth=0.9, zorder=1)
+    ax2.set_xticks(x_pos)
+    ax2.set_xticklabels(probes_other, rotation=38, ha="right", fontsize=8.3)
+    ax2.set_ylim(-3.9, 4.3)
+    ax2.set_ylabel(f"Centered offset residual vs. RTD {ref_master} [mK]")
+    ax2.set_xlabel("Central reference RTD ID (Set 58 crown)")
+    ax2.set_title("(b) Central reference probes cross-calibration (Set 58)", pad=7)
+    ax2.grid(True, linestyle=":", alpha=0.45)
+    ax2.text(
+        0.03, 0.95,
+        f"Mean $\\sigma_{{\\mathrm{{rep}}}} = {np.mean(sigmas_58):.2f}$ mK\nMedian = {np.median(sigmas_58):.2f} mK",
+        transform=ax2.transAxes, ha="left", va="top", fontsize=8.2,
+        bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#bdc3c7", alpha=0.94),
+    )
+    ax2.legend(loc="upper right", ncol=2, fontsize=7.8, frameon=True, edgecolor="#bdc3c7")
+
+    fig.tight_layout()
+    save_fig(fig, "frame_and_ref58_results")
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--stats", action="store_true")
@@ -982,6 +1106,7 @@ def main():
     parser.add_argument("--set-plots", action="store_true")
     parser.add_argument("--histograms", action="store_true")
     parser.add_argument("--trees", action="store_true")
+    parser.add_argument("--frame-ref58", action="store_true")
     parser.add_argument("--all", action="store_true")
     args = parser.parse_args()
 
@@ -1003,6 +1128,8 @@ def main():
         generate_histograms_and_sigmas(set_results)
     if args.trees or args.all:
         generate_tree_schematics()
+    if args.frame_ref58 or args.all:
+        generate_frame_and_ref58_figure(lf, file_idx)
 
 
 if __name__ == "__main__":
